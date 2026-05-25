@@ -40,8 +40,8 @@ app:
 # 详细时间线图请查看 config/timeline.yaml
 # ===============================================================
 schedule:
-  enabled: false                        # 是否启用调度系统（true=启用, false=关闭，默认关闭）
-  preset: "morning_evening"             # 预设模板名称（见上方说明）
+  enabled: true                        # 是否启用调度系统（true=启用, false=关闭，默认关闭）
+  preset: "custom"             # 预设模板名称（见上方说明）
 
 
 # ===============================================================
@@ -258,11 +258,11 @@ notification:
       chat_id: ""                     # Telegram Chat ID
 
     email:
-      from: ""                        # 发件人邮箱地址
-      password: ""                    # 发件人邮箱密码或授权码
-      to: ""                          # 收件人邮箱，多个用逗号分隔
-      smtp_server: ""                 # SMTP 服务器（可选，留空自动识别）
-      smtp_port: ""                   # SMTP 端口（可选，留空自动识别）
+      from: ${EMAIL_FROM}             # 引用 Secrets 中的发件邮箱
+      password: ${EMAIL_PASSWORD}     # 引用 Secrets 中的密码
+      to: ${EMAIL_TO}                 # 引用 Secrets 中的收件邮箱
+      smtp_server: ${EMAIL_SMTP_SERVER}
+      smtp_port: ${EMAIL_SMTP_PORT}
 
     ntfy:
       server_url: "https://ntfy.sh"   # ntfy 服务器地址（可改为自托管）
